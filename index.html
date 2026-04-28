@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Бизнес Автоматжуулалт | AI ашиглан илүү ухаалгаар ажиллаарай</title>
+<meta name="description" content="Монгол бизнес эрхлэгчдэд зориулсан AI хэрэгслүүд. Бизнесийн шинжилгээ, хэрэглэгчийн санал бодол, контент календарь — бүгд AI-аар.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-primary: #0a0e1a;
+    --bg-secondary: #0f1425;
+    --bg-card: #131829;
+    --bg-card-hover: #1a2238;
+    --border: rgba(80, 230, 180, 0.15);
+    --border-bright: rgba(80, 230, 180, 0.4);
+    --text-primary: #e8ecf5;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-green: #00f5a0;
+    --accent-cyan: #00d4ff;
+    --accent-purple: #a855f7;
+    --glow-green: 0 0 30px rgba(0, 245, 160, 0.3);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      linear-gradient(rgba(0, 245, 160, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 245, 160, 0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0, 245, 160, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: float 20s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-100px, 100px); }
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 14, 26, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+  }
+  .nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--text-primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-dot {
+    width: 10px; height: 10px;
+    background: var(--accent-green);
+    border-radius: 50%;
+    box-shadow: var(--glow-green);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent-green); }
+
+  .hero {
+    padding: 100px 0 80px;
+    text-align: center;
+    position: relative;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 245, 160, 0.08);
+    border: 1px solid var(--border-bright);
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent-green);
+    margin-bottom: 32px;
+    letter-spacing: 0.5px;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--accent-green);
+    border-radius: 50%;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  h1 .highlight {
+    background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-cyan) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-subtitle {
+    font-size: 20px;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 48px;
+    line-height: 1.5;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 60px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--accent-green);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent-green);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .section-subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .tools {
+    padding: 100px 0;
+    position: relative;
+  }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+  }
+  .tool-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    position: relative;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-green), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .tool-card:hover {
+    border-color: var(--border-bright);
+    background: var(--bg-card-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 245, 160, 0.08);
+  }
+  .tool-card:hover::before { opacity: 1; }
+
+  .tool-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent-green);
+    margin-bottom: 16px;
+    letter-spacing: 0.2em;
+  }
+  .tool-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, rgba(0, 245, 160, 0.1), rgba(0, 212, 255, 0.1));
+    border: 1px solid var(--border-bright);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 24px;
+  }
+  .tool-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .tool-description {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    flex: 1;
+  }
+  .tool-features {
+    list-style: none;
+    margin-bottom: 28px;
+  }
+  .tool-features li {
+    font-size: 14px;
+    color: var(--text-secondary);
+    padding: 8px 0;
+    padding-left: 24px;
+    position: relative;
+    border-bottom: 1px solid rgba(80, 230, 180, 0.05);
+  }
+  .tool-features li:last-child { border-bottom: none; }
+  .tool-features li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent-green);
+    font-weight: 600;
+  }
+  .tool-meta {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .tool-meta-item {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .tool-meta-item strong {
+    color: var(--accent-green);
+    display: block;
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background: var(--accent-green);
+    color: var(--bg-primary);
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+  }
+  .btn-primary:hover {
+    background: #00ffaa;
+    box-shadow: var(--glow-green);
+    transform: translateY(-1px);
+  }
+  .btn-primary svg { transition: transform 0.2s; }
+  .btn-primary:hover svg { transform: translateX(4px); }
+
+  .btn-cta-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    background: var(--accent-green);
+    color: var(--bg-primary);
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.2s;
+  }
+  .btn-cta-hero:hover {
+    background: #00ffaa;
+    box-shadow: var(--glow-green);
+    transform: translateY(-2px);
+  }
+
+  .how-it-works {
+    padding: 100px 0;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+  }
+  .step {
+    text-align: center;
+    padding: 32px 24px;
+  }
+  .step-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 64px;
+    font-weight: 700;
+    color: rgba(0, 245, 160, 0.15);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .step-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .step-desc {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .faq {
+    padding: 100px 0;
+  }
+  .faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+  .faq-item:hover { border-color: var(--border-bright); }
+  .faq-question {
+    padding: 20px 24px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+    user-select: none;
+  }
+  .faq-toggle {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent-green);
+    font-size: 20px;
+    transition: transform 0.2s;
+  }
+  .faq-item.active .faq-toggle { transform: rotate(45deg); }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 0 24px;
+  }
+  .faq-item.active .faq-answer {
+    max-height: 300px;
+    padding: 0 24px 20px;
+  }
+
+  .final-cta {
+    padding: 100px 0;
+    text-align: center;
+    background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    border-top: 1px solid var(--border);
+    position: relative;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0, 245, 160, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-title {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .cta-subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin: 0 auto 40px;
+    position: relative;
+  }
+
+  footer {
+    background: var(--bg-secondary);
+    padding: 60px 0 30px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 40px;
+  }
+  .footer-brand .logo {
+    margin-bottom: 16px;
+    font-size: 18px;
+  }
+  .footer-tagline {
+    color: var(--text-secondary);
+    font-size: 14px;
+    max-width: 320px;
+    line-height: 1.6;
+  }
+  .footer-col h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--accent-green); }
+  .footer-bottom {
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { padding: 60px 0 40px; }
+    .hero-stats { gap: 32px; }
+    .stat-number { font-size: 28px; }
+    .tools, .how-it-works, .faq, .final-cta { padding: 60px 0; }
+    .tools-grid { grid-template-columns: 1fr; }
+    .footer-content { grid-template-columns: 1fr; gap: 32px; }
+    .tool-card { padding: 28px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-content">
+    <a href="#" class="logo">
+      <span class="logo-dot"></span>
+      AI Бизнес Автоматжуулалт
+    </a>
+    <ul class="nav-links">
+      <li><a href="#tools">Хэрэгслүүд</a></li>
+      <li><a href="#how">Хэрхэн ажилладаг</a></li>
+      <li><a href="#faq">Асуулт хариулт</a></li>
+      <li><a href="#contact">Холбоо барих</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      БЕТА ХУВИЛБАР · БҮХ ХЭРЭГСЭЛ ҮНЭГҮЙ
+    </div>
+    <h1>
+      AI ашиглан илүү<br>
+      <span class="highlight">ухаалгаар ажиллаарай</span>
+    </h1>
+    <p class="hero-subtitle">
+      Монгол бизнес эрхлэгчдэд зориулсан AI хэрэгслүүд. Бизнесийн шинжилгээ, 
+      хэрэглэгчийн санал бодол, контент календарь — бүгд автомат, бүгд үнэгүй.
+    </p>
+    <a href="#tools" class="btn-cta-hero">
+      Хэрэгслээ сонгох
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </a>
+    
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number">3</div>
+        <div class="stat-label">AI Хэрэгсэл</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">5мин</div>
+        <div class="stat-label">Дундаж хариу</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Үнэгүй (бета)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tools" id="tools">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">— Бэлэн хэрэгслүүд</div>
+      <h2 class="section-title">Танай бизнест зориулсан AI</h2>
+      <p class="section-subtitle">
+        Form бөглөнө → AI шинжилнэ → Тайлан имэйлээр ирнэ. Энгийн.
+      </p>
+    </div>
+
+    <div class="tools-grid">
+      
+      <div class="tool-card">
+        <div class="tool-number">[ TOOL_01 ]</div>
+        <div class="tool-icon">🤖</div>
+        <h3 class="tool-title">AI Бизнес Аудит</h3>
+        <p class="tool-description">
+          Танай бизнест яг тохирсон 5 автоматжуулалтын шийдлийг AI олж, 
+          хэмнэх цаг, мөнгийг тооцоолон тайлагнана.
+        </p>
+        <ul class="tool-features">
+          <li>Бизнесийн дотоод шинжилгээ</li>
+          <li>5 тодорхой шийдэл, хэрэгсэл</li>
+          <li>Хэрэгжүүлэх төлөвлөгөө</li>
+          <li>Хэмнэх цаг, мөнгийн тооцоо</li>
+        </ul>
+        <div class="tool-meta">
+          <div class="tool-meta-item">
+            ХУГАЦАА
+            <strong>~5 мин</strong>
+          </div>
+          <div class="tool-meta-item">
+            АСУУЛТ
+            <strong>15 ширхэг</strong>
+          </div>
+        </div>
+        <a href="https://tally.so/r/dWZVBK" target="_blank" class="btn-primary">
+          Дэлгэрэнгүй
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-number">[ TOOL_02 ]</div>
+        <div class="tool-icon">🔍</div>
+        <h3 class="tool-title">Хэрэглэгчийн Санал Шинжилгээ</h3>
+        <p class="tool-description">
+          Танай Facebook Page-ийн сэтгэгдлүүдийг AI уншиж шинжилнэ. 
+          Юуг сайшааж, юунд гомдоллож байгаа нь тодорхой болно.
+        </p>
+        <ul class="tool-features">
+          <li>Sentiment analysis (эерэг/сөрөг)</li>
+          <li>Гол гомдол, магтаалууд</li>
+          <li>Категорийн ангилал</li>
+          <li>Шийдэх боломжит арга зам</li>
+        </ul>
+        <div class="tool-meta">
+          <div class="tool-meta-item">
+            ХУГАЦАА
+            <strong>~3 мин</strong>
+          </div>
+          <div class="tool-meta-item">
+            СЭТГЭГДЭЛ
+            <strong>50-200</strong>
+          </div>
+        </div>
+        <a href="https://tally.so/r/RGZrK9" target="_blank" class="btn-primary">
+          Дэлгэрэнгүй
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-number">[ TOOL_03 ]</div>
+        <div class="tool-icon">📅</div>
+        <h3 class="tool-title">Контент Календарь</h3>
+        <p class="tool-description">
+          14 хоногийн бүрэн контент календарь. Гарчиг, текст, hashtag, 
+          зургийн санаа — бүгд бэлэн.
+        </p>
+        <ul class="tool-features">
+          <li>14 өдрийн нарийн төлөвлөгөө</li>
+          <li>Гарчиг, caption, hashtag</li>
+          <li>Зургийн санаа</li>
+          <li>Контент стратеги</li>
+        </ul>
+        <div class="tool-meta">
+          <div class="tool-meta-item">
+            ХУГАЦАА
+            <strong>~5 мин</strong>
+          </div>
+          <div class="tool-meta-item">
+            ПОСТ
+            <strong>14 ширхэг</strong>
+          </div>
+        </div>
+        <a href="https://tally.so/r/7RJpla" target="_blank" class="btn-primary">
+          Дэлгэрэнгүй
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="how-it-works" id="how">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">— Хэрхэн ажилладаг</div>
+      <h2 class="section-title">3 алхам, 5 минут</h2>
+      <p class="section-subtitle">
+        Технологийн мэдлэг шаардлагагүй. Та зөвхөн form бөглөхөд л болно.
+      </p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3 class="step-title">Хэрэгсэл сонгох</h3>
+        <p class="step-desc">
+          3 хэрэгслээс өөрт тохирохыг сонгож, "Дэлгэрэнгүй" товч дарна.
+        </p>
+      </div>
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3 class="step-title">Form бөглөх</h3>
+        <p class="step-desc">
+          Бизнесийн талаар хэдхэн асуултанд хариулна. 3-5 минут зарцуулна.
+        </p>
+      </div>
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3 class="step-title">Тайлан хүлээн авах</h3>
+        <p class="step-desc">
+          AI шинжилгээ хийж, дэлгэрэнгүй тайланг имэйлээр илгээнэ.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">— Асуулт хариулт</div>
+      <h2 class="section-title">Түгээмэл асуултууд</h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question">
+          Энэ үнэхээр үнэгүй юу?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Тийм ээ, бета хувилбарын турш бүрэн үнэгүй. Бид санал хүсэлтээ авч, 
+          хэрэгслээ сайжруулахын тулд эхний хэрэглэгчдэд үнэгүй санал болгож байна.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          Тайлан хэр хугацаанд ирэх вэ?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Form бөглөж submit хийсний дараа 1-5 минутын дотор тайлан имэйлд ирнэ. 
+          Хэрэглэгчийн санал шинжилгээний tool нь сэтгэгдлийн тоонос хамаарч 5-10 минут болж болно.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          Миний өгөгдлийг хадгалах уу?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Танай мэдээллийг зөвхөн тайлан үүсгэх зорилгоор ашиглана. Бид мэдээллийг 
+          гуравдагч этгээдтэй хуваалцахгүй, борлуулахгүй.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          AI ямар хэл дээр хариу гаргадаг вэ?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Бүх тайлан монгол хэл дээр гарна. Англи нэр томьёог хаалтанд оруулсан болно.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          Танай хэрэгсэл миний бизнест тохирох уу?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Жижиг ба дунд бизнесүүдэд зориулагдсан. Худалдаа, үйлчилгээ, ресторан, 
+          гоо сайхан, IT, сургалт зэрэг бараг бүх салбарт ашиглах боломжтой. 
+          Үнэгүй тул эхлээд туршаад үзээрэй.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          Алдаа гарвал хэнтэй холбогдох вэ?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Алдаа гарвал эсвэл санал хүсэлт байвал serod@dsmongolia.org руу 
+          бичих эсвэл 94102444 дугаараар холбогдоорой.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="container">
+    <h2 class="cta-title">
+      Бизнесээ автоматжуул.<br>
+      <span style="background: linear-gradient(135deg, #00f5a0, #00d4ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Өнөөдрөөс эхэл.</span>
+    </h2>
+    <p class="cta-subtitle">
+      3 хэрэгслийн нэгийг сонгож, 5 минутын дотор анхны AI тайлангаа аваарай.
+    </p>
+    <a href="#tools" class="btn-cta-hero">
+      Эхлэх
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-dot"></span>
+          AI Бизнес Автоматжуулалт
+        </a>
+        <p class="footer-tagline">
+          AI ашиглан илүү ухаалгаар ажиллаарай. Монгол бизнес эрхлэгчдэд зориулсан хэрэгслүүд.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Хэрэгслүүд</h4>
+        <ul>
+          <li><a href="https://tally.so/r/dWZVBK" target="_blank">AI Бизнес Аудит</a></li>
+          <li><a href="https://tally.so/r/RGZrK9" target="_blank">Санал Шинжилгээ</a></li>
+          <li><a href="https://tally.so/r/7RJpla" target="_blank">Контент Календарь</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Холбоо барих</h4>
+        <ul>
+          <li><a href="mailto:serod@dsmongolia.org">serod@dsmongolia.org</a></li>
+          <li><a href="tel:+97694102444">+976 9410 2444</a></li>
+          <li><a href="https://www.facebook.com/serod.n/" target="_blank">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 AI Бизнес Автоматжуулалт · Бүх эрх хуулиар хамгаалагдсан
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      if (!isActive) item.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const href = a.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.tool-card, .step, .faq-item').forEach(el => {
+    el.classList.add('fade-in');
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
